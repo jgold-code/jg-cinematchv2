@@ -5,7 +5,7 @@ A personalized movie and TV show recommendation platform that tailors suggestion
 ## Features
 
 - **Personalized Recommendations**: Get movie and TV show suggestions based on your favorite genres, actors, and streaming platforms
-- **User Authentication**: Sign in with email/password, Google, or GitHub
+- **User Authentication**: Sign up and sign in with email/password, Google, or GitHub
 - **Rating System**: Like and rate movies/TV shows to improve recommendations
 - **Watchlist**: Save movies and TV shows you want to watch later
 - **Beautiful UI**: Clean, responsive design with dark mode by default
@@ -40,6 +40,8 @@ cd CineMatch
 
 ```bash
 npm install
+# or
+pnpm install
 ```
 
 ### 3. Set Up Environment Variables
@@ -72,9 +74,20 @@ npm run db:push
 
 ```bash
 npm run dev
+# or
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Usage
+
+1. **Sign Up**: Create a new account or sign in with Google/GitHub
+2. **Onboarding**: Select your favorite genres and streaming platforms
+3. **Dashboard**: Browse personalized recommendations and popular content
+4. **Details**: Click on any movie/TV show to see details, trailers, and cast
+5. **Rate & Like**: Rate movies/TV shows and like them to improve recommendations
+6. **Watchlist**: Add items to your watchlist for later viewing
 
 ## Deployment to Vercel
 
@@ -134,11 +147,17 @@ CineMatch/
 
 ## API Routes
 
-- `GET /api/auth/[...nextauth]` - NextAuth authentication
-- `POST /api/user/preferences` - Save user preferences
+- `GET/POST /api/auth/[...nextauth]` - NextAuth authentication
+- `POST /api/auth/signup` - Create new user account
+- `GET/POST /api/user/preferences` - Get/save user preferences
 - `GET/POST /api/ratings` - Get/create ratings
 - `GET/POST/DELETE /api/watchlist` - Manage watchlist
 - `GET /api/watchlist/list` - Get user's watchlist
+- `GET /api/tmdb/popular` - Get popular movies/TV shows
+- `GET /api/tmdb/details` - Get movie/TV details
+- `GET /api/tmdb/similar` - Get similar content
+- `GET /api/tmdb/genres` - Get available genres
+- `GET /api/recommendations` - Get personalized recommendations
 
 ## Recommendation Algorithm
 

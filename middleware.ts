@@ -1,31 +1,45 @@
-import { getServerSession } from "next-auth"
+import { withAuth } from "next-auth/middleware"
 import { NextResponse } from "next/server"
-import type { NextRequest } from "next/server"
-import { authOptions } from "@/lib/auth"
 
-export async function middleware(request: NextRequest) {
-  const session = await getServerSession(authOptions)
-  const pathname = request.nextUrl.pathname
-
-  // Public routes
-  if (pathname === "/" || pathname.startsWith("/auth/") || pathname.startsWith("/api/")) {
+export default withAuth(
+  function middleware(req) {
+    // Allow the request to proceed
     return NextResponse.next()
+  },
+  {
+    callbacks: {
+      authorized: ({ token, req }) => {
+        const { pathname } = req.nextUrl
+
+        // Public routes that don't require authentication
+        const publicRoutes = ["/", "/auth/signin"]
+        
+        // Check if the route is public
+        if (publicRoutes.includes(pathname)) {
+          return true
+        }
+
+        // For protected routes, require authentication
+        if (pathname.startsWith("/dashboard") || 
+            pathname.startsWith("/onboarding") || 
+            pathname.startsWith("/watchlist") ||
+            pathname.startsWith("/api/user") ||
+            pathname.startsWith("/api/ratings") ||
+            pathname.startsWith("/api/watchlist") ||
+            pathname.startsWith("/api/recommendations")) {
+          return !!token
+        }
+
+        // Allow other routes (like API routes that handle their own auth)
+        return true
+      },
+    },
   }
-
-  // Protected routes - redirect to signin if not authenticated
-  if (!session?.user?.id) {
-    return NextResponse.redirect(new URL("/auth/signin", request.url))
-  }
-
-  // Note: Onboarding check is now handled client-side to avoid database calls in middleware
-  // This improves performance on Vercel edge runtime
-
-  return NextResponse.next()
-}
+)
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|placeholder.svg).*)",
+    "/((?!api/auth|_next/static|_next/image|favicon.ico|placeholder.svg).*)",
   ],
 }
 

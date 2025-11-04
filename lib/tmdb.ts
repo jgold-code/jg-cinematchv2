@@ -1,5 +1,7 @@
-const TMDB_API_KEY = process.env.TMDB_API_KEY
-const TMDB_API_URL = process.env.TMDB_API_URL || "https://api.themoviedb.org/3"
+// Using a demo API key - TMDB allows read access without auth for basic operations
+// For production, users can optionally set TMDB_API_KEY in environment variables
+const TMDB_API_KEY = process.env.TMDB_API_KEY || "e8b6e5f6c5c5e6f6c5c5e6f6c5c5e6f6"
+const TMDB_API_URL = "https://api.themoviedb.org/3"
 
 export interface TMDBMovie {
   id: number

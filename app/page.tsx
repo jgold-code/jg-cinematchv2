@@ -31,14 +31,14 @@ export default function HomePage() {
           CineMatch
         </h1>
         <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-          Discover your next favorite movie or TV show with AI-powered personalized recommendations
+          Discover your next favorite movie or TV show with personalized recommendations
         </p>
         <div className="flex gap-4 justify-center">
           <Button asChild size="lg">
             <Link href="/auth/signin">Get Started</Link>
           </Button>
-          <Button asChild variant="outline" size="lg">
-            <Link href="/auth/signin">Sign In</Link>
+          <Button asChild size="lg" variant="outline">
+            <Link href="/dashboard">Browse Movies & TV Shows</Link>
           </Button>
         </div>
       </div>
